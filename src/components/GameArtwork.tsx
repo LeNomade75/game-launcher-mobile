@@ -91,7 +91,9 @@ export function GameArtwork({ name, source = '', gameId = '', hero, cover, logo,
     return [...new Set(ordered)];
   }, [cover, gameId, name, source, icon, hero, logo]);
   const [failed, setFailed] = useState<string[]>([]);
-  const fallback = useMemo(() => fallbackSvg(name, source ?? ''), [name, source]);
+  const fallbackName = name || 'Jeu inconnu';
+  const fallbackSource = source || 'GAME';
+  const fallback = useMemo(() => fallbackSvg(fallbackName, fallbackSource), [fallbackName, fallbackSource]);
   const current = candidates.find((candidate): candidate is string => !failed.includes(candidate));
   return (
     <div className={`game-art game-art-${shape}`}>
