@@ -247,7 +247,9 @@ function ActivityPage({ data, deviceId, palette }: { data: ActivityData; deviceI
       </div>
 
       <ActivityHeatmap dailyMinutes={dailyTotals} palette={palette} />
-      <PerGamePlaytimeChart sessions={data.sessions} gameStats={data.gameStats} deviceId={deviceId} palette={palette} />\n      <WeeklyActivityPanel sessions={data.sessions} deviceId={deviceId} />\n      <MonthlyRecapPanel sessions={data.sessions} deviceId={deviceId} />
+      <PerGamePlaytimeChart sessions={data.sessions} gameStats={data.gameStats} deviceId={deviceId} palette={palette} />
+      <WeeklyActivityPanel sessions={data.sessions} deviceId={deviceId} />
+      <MonthlyRecapPanel sessions={data.sessions} deviceId={deviceId} />
 
       <div className="content-two-col">
         <WeekBars sessions={data.sessions} deviceId={deviceId} />
