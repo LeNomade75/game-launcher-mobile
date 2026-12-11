@@ -9,7 +9,7 @@ import { ActivityHeatmap } from './components/ActivityHeatmap';
 import { GameArtwork } from './components/GameArtwork';
 import { MetricCard } from './components/MetricCard';
 import { SessionItem } from './components/SessionItem';
-import { buildDailyTotals, buildTopGames, formatDate, formatMinutes, formatRelativeTime, getDeviceName, selectSessions } from './lib/format';
+import { buildDailyTotals, buildMonthlyRecap, buildTopGames, buildWeeklyActivityStats, formatDate, formatMinutes, formatRelativeTime, getDeviceName, selectSessions } from './lib/format';
 import { loadActivityData, signIn, signOut } from './lib/data';
 import { clearSupabaseConfig, getSupabaseConfig, READ_ONLY_TABLES, setSupabaseConfig, supabase, supabaseConfigured, type SupabaseConfig } from './lib/supabase';
 import type { ActivityData, ActivityTab, DeviceGameStatRow, GameActivity, PlaySessionRow } from './lib/types';
@@ -143,6 +143,84 @@ function WeekBars({ sessions, deviceId }: { sessions: PlaySessionRow[]; deviceId
   );
 }
 
+const WEEKDAY_NAMES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const SLOT_NAMES = ['Nuit (0h–8h)', 'Matin (8h–12h)', 'Après-midi (12h–18h)', 'Soirée (18h–0h)'];
+
+function WeeklyActivityPanel({ sessions, deviceId }: { sessions: PlaySessionRow[]; deviceId: string }) {
+  const stats = useMemo(() => buildWeeklyActivityStats(sessions, deviceId), [sessions, deviceId]);
+  const label = stats.score >= 75 ? 'Rythme intense' : stats.score >= 45 ? 'Bonne régularité' : stats.score > 0 ? 'Semaine modérée' : 'En attente de sessions';
+  const ratio = stats.score / 100;
+  const angle = Math.PI * (1 - ratio);
+  const x = 140 + 86 * Math.cos(angle);
+  const y = 138 - 86 * Math.sin(angle);
+  return <section className="glass-panel weekly-index-panel">
+    <div className="eyebrow">INDICE D'ACTIVITÉ HEBDOMADAIRE</div>
+    <div className="weekly-index-layout">
+      <div className="weekly-gauge-wrap">
+        <svg viewBox="0 0 280 160" role="img" aria-label={`Indice d'activité : ${stats.score} sur 100`}>
+          {Array.from({ length: 31 }, (_, i) => {
+            const t = Math.PI * (1 - i / 30), major = i % 5 === 0;
+            const r1 = major ? 104 : 108, r2 = major ? 117 : 114;
+            return <line key={i} x1={140 + r1 * Math.cos(t)} y1={138 - r1 * Math.sin(t)} x2={140 + r2 * Math.cos(t)} y2={138 - r2 * Math.sin(t)} className={i / 30 <= ratio ? 'gauge-tick active' : 'gauge-tick'} />;
+          })}
+          <path d="M54 138 A86 86 0 0 1 226 138" className="gauge-track" />
+          <path d="M54 138 A86 86 0 0 1 226 138" className="gauge-progress" pathLength="100" strokeDasharray={`${Math.max(.03, ratio) * 100} 100`} />
+          <circle cx={x} cy={y} r="8" className="gauge-knob" />
+          <text x="140" y="126" textAnchor="middle" className="gauge-number">{stats.score}</text>
+          <text x="140" y="148" textAnchor="middle" className="gauge-caption">sur 100 points</text>
+        </svg>
+      </div>
+      <div className="weekly-index-copy">
+        <h2>{label}</h2>
+        <p>{stats.topGameName ? `${stats.topGameName} représente ${stats.topGamePct}% de votre temps sur 7 jours (${formatMinutes(stats.minutes)} sur ${stats.activeDays} j. actifs).` : 'Jouez à un jeu pour commencer à construire votre indice.'}</p>
+        <div className="score-chips"><span>Régularité · {stats.regularity}/50</span><span>Volume · {stats.volume}/50</span>{stats.delta !== 0 && <span className={stats.delta > 0 ? 'score-up' : 'score-down'}>{stats.delta > 0 ? '↑' : '↓'} {Math.abs(stats.delta)} pts</span>}</div>
+        <small>50 pts selon les jours actifs · 50 pts selon le volume, plafonné à 14 h par semaine.</small>
+      </div>
+    </div>
+  </section>;
+}
+
+function MonthlyRecapPanel({ sessions, deviceId }: { sessions: PlaySessionRow[]; deviceId: string }) {
+  const [offset, setOffset] = useState<0 | -1>(0);
+  const recap = useMemo(() => buildMonthlyRecap(sessions, deviceId, offset), [sessions, deviceId, offset]);
+  const monthLabel = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date(`${recap.monthKey}-01T12:00:00`));
+  const prettyMonth = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+  const top = recap.topGame;
+  return <section className="glass-panel monthly-recap-panel">
+    <header className="monthly-recap-header">
+      <div><div className="eyebrow">✧ RÉCAP MENSUEL · {prettyMonth.toLocaleUpperCase('fr-FR')}</div><p>Vos temps forts et records personnels du mois</p></div>
+      <div className="period-toggle"><button type="button" className={offset === 0 ? 'selected' : ''} onClick={() => setOffset(0)}>Ce mois</button><button type="button" className={offset === -1 ? 'selected' : ''} onClick={() => setOffset(-1)}>Mois dernier</button></div>
+    </header>
+    {recap.minutes === 0 ? <EmptyState icon={CalendarDays} text={`Aucune session enregistrée pour ${prettyMonth}.`} /> : <>
+      <div className="monthly-recap-grid">
+        <div className="monthly-spotlight">
+          <div className="monthly-total-label">Temps de jeu du mois</div>
+          <div className="monthly-total">{formatMinutes(recap.minutes)}</div>
+          {top && <div className="monthly-top-game">
+            <GameArtwork name={top.name} gameId={top.gameId} cover={top.coverUrl} icon={top.iconUrl} hero={top.heroUrl} />
+            <div className="monthly-top-copy"><span className="monthly-winner">🏆 JEU #1 DU MOIS</span><strong>{top.name}</strong><span>{formatMinutes(top.minutes)} · {Math.round(top.minutes / recap.minutes * 100)}% du mois</span></div>
+          </div>}
+          {top && <div className="monthly-share-track"><i style={{ width: `${Math.min(100, top.minutes / recap.minutes * 100)}%` }} /></div>}
+          <div className="monthly-mini-stats">
+            <div><span>Jours actifs</span><strong>{recap.activeDays} j</strong></div>
+            <div><span>Série max</span><strong>🔥 {recap.bestStreak} j</strong></div>
+            <div><span>Créneau favori</span><strong>{recap.peakDay === null || recap.peakSlot === null ? 'Données insuffisantes' : `${WEEKDAY_NAMES[recap.peakDay]} · ${SLOT_NAMES[recap.peakSlot]}`}</strong></div>
+          </div>
+          <div className="monthly-delta">{recap.deltaPct === null ? 'Pas de mois précédent comparable' : `${recap.deltaPct >= 0 ? '↑' : '↓'} ${Math.abs(Math.round(recap.deltaPct))}% par rapport au mois précédent`}</div>
+        </div>
+        <div className="monthly-podium">
+          <div className="eyebrow">PODIUM DU MOIS</div>
+          {recap.podium.map((game, index) => <div className="podium-row" key={game.gameId}>
+            <span className="podium-rank">#{index + 1}</span><GameArtwork name={game.name} gameId={game.gameId} cover={game.coverUrl} icon={game.iconUrl} hero={game.heroUrl} />
+            <div className="podium-info"><div><strong>{game.name}</strong><span>{formatMinutes(game.minutes)}</span></div><div className="podium-track"><i style={{ width: `${Math.max(3, game.minutes / (recap.podium[0]?.minutes || 1) * 100)}%` }} /></div></div>
+          </div>)}
+          <div className="longest-session"><span><Clock3 size={15}/> Plus longue session</span><strong>{recap.longestSession ? `${formatMinutes(Math.floor(recap.longestSession.duration_seconds / 60))} · ${recap.longestSession.game_name}` : 'Aucune session'}</strong></div>
+        </div>
+      </div>
+    </>}
+  </section>;
+}
+
 function ActivityPage({ data, deviceId, palette }: { data: ActivityData; deviceId: string; palette: Palette }) {
   const sessions = useMemo(() => selectSessions(data.sessions, deviceId), [data.sessions, deviceId]);
   const dailyTotals = useMemo(() => buildDailyTotals(data.sessions, deviceId), [data.sessions, deviceId]);
@@ -167,7 +245,7 @@ function ActivityPage({ data, deviceId, palette }: { data: ActivityData; deviceI
         <MetricCard label="DURÉE MOYENNE" value={formatMinutes(average)} detail="Par session" icon={Clock3} index={3} />
       </div>
 
-      <ActivityHeatmap dailyMinutes={dailyTotals} palette={palette} />
+      <ActivityHeatmap dailyMinutes={dailyTotals} palette={palette} />\n      <WeeklyActivityPanel sessions={data.sessions} deviceId={deviceId} />\n      <MonthlyRecapPanel sessions={data.sessions} deviceId={deviceId} />
 
       <div className="content-two-col">
         <WeekBars sessions={data.sessions} deviceId={deviceId} />
