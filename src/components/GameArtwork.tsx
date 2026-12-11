@@ -78,7 +78,10 @@ function fallbackSvg(name: string, source: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export function GameArtwork({ name, source = '', gameId = '', hero, cover, logo, icon, shape = 'square' }: Props) {
+export function GameArtwork({ name: rawName, source: rawSource, gameId: rawGameId, hero, cover, logo, icon, shape = 'square' }: Props) {
+  const name = String(rawName ?? 'Jeu inconnu');
+  const source = String(rawSource ?? '');
+  const gameId = String(rawGameId ?? '');
   const candidates = useMemo(() => {
     const ordered = [
       cover,
