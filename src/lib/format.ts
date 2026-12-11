@@ -174,7 +174,7 @@ export function buildWeeklyActivityStats(
   for (const session of selected) {
     const started = new Date(session.started_at).getTime();
     if (!Number.isFinite(started)) continue;
-    const key = getLocalDateKey(started.getTime());
+    const key = getLocalDateKey(started);
     const mins = Math.floor(Math.max(0, session.duration_seconds) / 60);
     if (started >= todayStart - 6 * DAY && started < todayStart + DAY) {
       dayMinutes.set(key, (dayMinutes.get(key) ?? 0) + mins);
@@ -244,7 +244,7 @@ export function buildMonthlyRecap(
   for (const session of selected) {
     const started = new Date(session.started_at);
     if (!Number.isFinite(started.getTime())) continue;
-    const key = getLocalDateKey(started);
+    const key = getLocalDateKey(started.getTime());
     const month = localMonthKey(started.getTime());
     const duration = Math.max(0, session.duration_seconds);
     const mins = Math.floor(duration / 60);
