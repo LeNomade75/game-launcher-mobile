@@ -174,7 +174,7 @@ export function buildWeeklyActivityStats(
   for (const session of selected) {
     const started = new Date(session.started_at).getTime();
     if (!Number.isFinite(started)) continue;
-    const key = getLocalDateKey(started);
+    const key = getLocalDateKey(started.getTime());
     const mins = Math.floor(Math.max(0, session.duration_seconds) / 60);
     if (started >= todayStart - 6 * DAY && started < todayStart + DAY) {
       dayMinutes.set(key, (dayMinutes.get(key) ?? 0) + mins);
