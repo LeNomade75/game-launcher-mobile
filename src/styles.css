@@ -582,7 +582,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visi
 /* iPhone / iOS PWA viewport and home-indicator safe-area handling */
 @media (max-width: 640px) {
   html, body, #root { width: 100%; height: 100%; min-height: 100%; }
-  body { min-width: 320px; overflow: hidden; overscroll-behavior: none; }
+  body { min-width: 320px; }
   .app-shell {
     width: 100%;
     height: 100vh;
@@ -600,6 +600,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visi
     height: calc(59px + env(safe-area-inset-top, 0px));
     min-height: calc(59px + env(safe-area-inset-top, 0px));
     padding-top: env(safe-area-inset-top, 0px);
+    padding-left: max(15px, calc(env(safe-area-inset-left, 0px) + 12px));
+    padding-right: max(15px, calc(env(safe-area-inset-right, 0px) + 12px));
   }
   .main-scroll {
     flex: 1 1 auto;
@@ -610,6 +612,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visi
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
+    padding-left: max(15px, calc(env(safe-area-inset-left, 0px) + 12px));
+    padding-right: max(15px, calc(env(safe-area-inset-right, 0px) + 12px));
     padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
