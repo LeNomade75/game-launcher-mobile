@@ -459,3 +459,74 @@ button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visi
  .longest-session{align-items:flex-start;flex-direction:column;gap:7px}
  .longest-session strong{text-align:left;white-space:normal}
 }
+
+/* Interactive per-game playtime chart */
+.per-game-panel{padding:21px;display:flex;flex-direction:column;gap:17px}
+.per-game-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.per-game-heading{min-width:0}
+.per-game-heading h2{margin:0;color:#f4f4f5;font-size:17px;font-weight:700;letter-spacing:-.035em}
+.per-game-heading p{margin:5px 0 0;color:rgba(255,255,255,.48);font-size:12px}
+.per-game-heading p strong{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.per-game-heading small{display:block;margin-top:6px;color:rgba(255,255,255,.32);font-size:10px;line-height:1.45}
+.per-game-periods{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;flex:0 0 auto;padding:3px;border:1px solid rgba(255,255,255,.055);border-radius:100px;background:rgba(255,255,255,.07)}
+.per-game-periods button{min-width:54px;height:34px;padding:0 11px;border:0;border-radius:100px;background:transparent;color:rgba(255,255,255,.62);font-size:11px;font-weight:650;cursor:pointer;transition:background .18s,color .18s}
+.per-game-periods button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.per-game-periods button.selected{background:#fff;color:#111;box-shadow:0 1px 5px rgba(0,0,0,.2)}
+.per-game-selected{min-height:49px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 11px;border-radius:15px;background:rgba(255,255,255,.055)}
+.per-game-selected-game{min-width:0;display:flex;align-items:center;gap:10px}
+.per-game-selected-game .game-art{width:32px;height:32px;border-radius:9px}
+.per-game-selected-game strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:650}
+.per-game-selected-value{display:flex;align-items:center;gap:8px;flex:0 0 auto;font:11px var(--mono);font-variant-numeric:tabular-nums}
+.per-game-selected-value strong{color:#fff;font-weight:700}
+.per-game-selected-value span{color:rgba(255,255,255,.43)}
+.per-game-chart-scroll{overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}
+.per-game-chart-scroll::-webkit-scrollbar{display:none}
+.per-game-chart-columns{display:grid;align-items:end;gap:5px;min-width:0}
+.per-game-column{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 2px;border:0;background:transparent;color:inherit;cursor:pointer}
+.per-game-column:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:3px;border-radius:10px}
+.per-game-column-value{display:block;max-width:100%;margin-bottom:10px;overflow:visible;white-space:nowrap;color:rgba(255,255,255,.38);font:10px var(--mono);font-variant-numeric:tabular-nums;transition:color .15s}
+.per-game-column-value.active{color:#fff;font-weight:700}
+.per-game-bar-well{position:relative;display:flex;align-items:flex-end;justify-content:center;width:min(100%,44px);height:184px;overflow:hidden;border-radius:100px;background:rgba(255,255,255,.045)}
+.per-game-bar-fill{display:block;width:100%;min-height:10%;border-radius:100px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 5px,rgba(255,255,255,.14) 5px 7px);transition:height .35s cubic-bezier(.16,1,.3,1),background .18s}
+.per-game-bar-fill.active{background:linear-gradient(180deg,#fff 0%,#a1a1aa 100%)}
+.per-game-column-art{display:block;margin-top:13px;border-radius:12px;opacity:.62;transition:opacity .15s,transform .15s,box-shadow .15s}
+.per-game-column-art .game-art{width:37px;height:37px;border-radius:11px}
+.per-game-column-art.active{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px #fff}
+.per-game-column:hover .per-game-column-art{opacity:1}
+.per-game-empty{padding:36px 12px;text-align:center;color:rgba(255,255,255,.42);font-size:11px;line-height:1.6}
+.per-game-list{display:flex;flex-direction:column;gap:6px;max-height:250px;overflow-y:auto;scrollbar-width:none}
+.per-game-list::-webkit-scrollbar{display:none}
+.per-game-list-row{width:100%;min-width:0;display:flex;align-items:center;gap:11px;padding:8px 11px;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.035);text-align:left;cursor:pointer;transition:background .16s,border-color .16s}
+.per-game-list-row:hover{background:rgba(255,255,255,.06)}
+.per-game-list-row.highlighted{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.035)}
+.per-game-list-row>.game-art{width:31px;height:31px;border-radius:9px}
+.per-game-list-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.per-game-list-top{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.per-game-list-top strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(255,255,255,.9);font-size:12px;font-weight:550}
+.per-game-list-top b{flex:0 0 auto;color:#fff;font:650 11px var(--mono);font-variant-numeric:tabular-nums}
+.per-game-list-track{display:block;width:100%;height:4px;overflow:hidden;border-radius:8px;background:rgba(255,255,255,.075)}
+.per-game-list-track i{display:block;height:100%;min-width:3px;border-radius:8px;background:rgba(255,255,255,.72)}
+@media(max-width:700px){
+ .per-game-panel{padding:15px;gap:14px}
+ .per-game-header{flex-direction:column;gap:12px}
+ .per-game-heading h2{font-size:15px}
+ .per-game-heading p{font-size:10px}
+ .per-game-heading small{font-size:9px}
+ .per-game-periods{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .per-game-periods button{min-width:0;height:32px;padding:0 3px;font-size:9px}
+ .per-game-selected{min-height:44px;padding:6px 9px}
+ .per-game-selected-game .game-art{width:29px;height:29px}
+ .per-game-selected-game strong{font-size:10px}
+ .per-game-selected-value{gap:5px;font-size:9px}
+ .per-game-chart-columns{min-width:350px;gap:2px}
+ .per-game-column-value{font-size:8px;margin-bottom:8px}
+ .per-game-bar-well{height:122px;width:min(100%,35px)}
+ .per-game-column-art{margin-top:11px}
+ .per-game-column-art .game-art{width:31px;height:31px;border-radius:9px}
+ .per-game-list{max-height:235px;gap:5px}
+ .per-game-list-row{padding:7px 8px;gap:8px;border-radius:11px}
+ .per-game-list-row>.game-art{width:29px;height:29px}
+ .per-game-list-top strong{font-size:10px}
+ .per-game-list-top b{font-size:9px}
+ .per-game-list-track{height:3px}
+}
