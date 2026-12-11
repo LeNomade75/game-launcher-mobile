@@ -141,7 +141,7 @@ function localMonthKey(date: Date): string {
 
 function shiftMonthKey(key: string, offset: number): string {
   const [year, month] = key.split('-').map(Number);
-  return localMonthKey(new Date(year, month - 1 + offset, 1).getTime());
+  return localMonthKey(new Date(year, month - 1 + offset, 1));
 }
 
 function consecutiveStreak(dateKeys: string[]): number {
@@ -166,7 +166,6 @@ export function buildWeeklyActivityStats(
   now = new Date(),
 ): WeeklyActivityStats {
   const selected = selectSessions(sessions, deviceId);
-  const todayKey = getLocalDateKey(now.getTime());
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const dayMinutes = new Map<string, number>();
   const gameMinutes = new Map<string, { name: string; minutes: number }>();
@@ -189,7 +188,7 @@ export function buildWeeklyActivityStats(
 
   const weekKeys = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(todayStart - (6 - index) * DAY);
-    return getLocalDateKey(date.getTime());
+    return getLocalDateKey(date);
   });
   const activeDays = weekKeys.filter((key) => (dayMinutes.get(key) ?? 0) > 0).length;
   const minutes = weekKeys.reduce((sum, key) => sum + (dayMinutes.get(key) ?? 0), 0);
