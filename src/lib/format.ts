@@ -189,7 +189,7 @@ export function buildWeeklyActivityStats(
 
   const weekKeys = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(todayStart - (6 - index) * DAY);
-    return getLocalDateKey(date.getTime());
+    return getLocalDateKey(date);
   });
   const activeDays = weekKeys.filter((key) => (dayMinutes.get(key) ?? 0) > 0).length;
   const minutes = weekKeys.reduce((sum, key) => sum + (dayMinutes.get(key) ?? 0), 0);
@@ -199,7 +199,7 @@ export function buildWeeklyActivityStats(
   for (const session of selected) {
     const started = new Date(session.started_at).getTime();
     if (!Number.isFinite(started) || started < previousStart || started >= previousEnd + DAY) continue;
-    const key = getLocalDateKey(started);
+    const key = getLocalDateKey(started.getTime());
     previousMap.set(key, (previousMap.get(key) ?? 0) + Math.floor(Math.max(0, session.duration_seconds) / 60));
   }
   const previousKeys = Array.from({ length: 7 }, (_, index) =>
