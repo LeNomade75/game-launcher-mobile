@@ -33,8 +33,6 @@ jobs:
 
       - name: Build application
         run: npm run build
-        env:
-          GITHUB_ACTIONS: true
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
