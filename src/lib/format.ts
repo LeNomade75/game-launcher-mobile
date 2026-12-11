@@ -141,7 +141,7 @@ function localMonthKey(date: Date): string {
 
 function shiftMonthKey(key: string, offset: number): string {
   const [year, month] = key.split('-').map(Number);
-  return localMonthKey(new Date(year, month - 1 + offset, 1));
+  return localMonthKey(new Date(year, month - 1 + offset, 1).getTime());
 }
 
 function consecutiveStreak(dateKeys: string[]): number {
@@ -244,7 +244,7 @@ export function buildMonthlyRecap(
     const started = new Date(session.started_at);
     if (!Number.isFinite(started.getTime())) continue;
     const key = getLocalDateKey(started);
-    const month = localMonthKey(started);
+    const month = localMonthKey(started.getTime());
     const duration = Math.max(0, session.duration_seconds);
     const mins = Math.floor(duration / 60);
     if (month === previousMonthKey) previousMinutes += mins;
