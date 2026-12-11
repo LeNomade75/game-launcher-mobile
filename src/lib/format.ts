@@ -135,7 +135,8 @@ export interface MonthlyRecapStats {
   peakMinutes: number;
 }
 
-function localMonthKey(date: Date): string {
+function localMonthKey(value: Date | number): string {
+  const date = value instanceof Date ? value : new Date(value);
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
 }
 
@@ -173,7 +174,7 @@ export function buildWeeklyActivityStats(
   for (const session of selected) {
     const started = new Date(session.started_at).getTime();
     if (!Number.isFinite(started)) continue;
-    const key = getLocalDateKey(started);
+    const key = getLocalDateKey(started.getTime());
     const mins = Math.floor(Math.max(0, session.duration_seconds) / 60);
     if (started >= todayStart - 6 * DAY && started < todayStart + DAY) {
       dayMinutes.set(key, (dayMinutes.get(key) ?? 0) + mins);
@@ -188,7 +189,7 @@ export function buildWeeklyActivityStats(
 
   const weekKeys = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(todayStart - (6 - index) * DAY);
-    return getLocalDateKey(date);
+    return getLocalDateKey(date.getTime());
   });
   const activeDays = weekKeys.filter((key) => (dayMinutes.get(key) ?? 0) > 0).length;
   const minutes = weekKeys.reduce((sum, key) => sum + (dayMinutes.get(key) ?? 0), 0);
