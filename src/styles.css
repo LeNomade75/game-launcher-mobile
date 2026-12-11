@@ -385,3 +385,77 @@ button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visi
 .game-art-portrait { aspect-ratio: 2 / 3; }
 .game-art-square { aspect-ratio: 1; }
 .game-art-wide { aspect-ratio: 16 / 9; }
+
+/* Desktop-inspired weekly activity score and monthly recap */
+.weekly-index-panel,.monthly-recap-panel{padding:22px}
+.weekly-index-layout{display:grid;grid-template-columns:minmax(210px,.8fr) 1.4fr;align-items:center;gap:24px}
+.weekly-gauge-wrap{width:min(100%,310px);margin:auto}
+.weekly-gauge-wrap svg{display:block;width:100%;overflow:visible}
+.gauge-tick{stroke:rgba(255,255,255,.14);stroke-width:1.4;stroke-linecap:round}
+.gauge-tick.active{stroke:rgba(255,255,255,.65)}
+.gauge-track,.gauge-progress{fill:none;stroke-width:18;stroke-linecap:round}
+.gauge-track{stroke:rgba(255,255,255,.10)}
+.gauge-progress{stroke:var(--accent-strong)}
+.gauge-knob{fill:#151518;stroke:#fff;stroke-width:3}
+.gauge-number{fill:#fff;font-size:30px;font-weight:750}
+.gauge-caption{fill:rgba(255,255,255,.45);font-size:10px}
+.weekly-index-copy h2{margin:0 0 10px;font-size:20px;letter-spacing:-.04em}
+.weekly-index-copy p{margin:0;color:rgba(255,255,255,.58);font-size:13px;line-height:1.6;max-width:620px}
+.score-chips{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 10px}
+.score-chips span{padding:8px 11px;border:1px solid rgba(255,255,255,.11);border-radius:100px;background:rgba(255,255,255,.045);font-size:11px;color:rgba(255,255,255,.76)}
+.score-chips .score-up{color:#6ee7b7}.score-chips .score-down{color:#fda4af}
+.weekly-index-copy small{color:rgba(255,255,255,.34);font-size:10px;line-height:1.5}
+.monthly-recap-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.monthly-recap-header .eyebrow{font-size:10px;color:rgba(255,255,255,.7)}
+.monthly-recap-header p{margin:0;color:var(--muted);font-size:12px}
+.period-toggle{display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.11);border-radius:100px;background:rgba(255,255,255,.055);flex:0 0 auto}
+.period-toggle button{border:0;background:transparent;color:rgba(255,255,255,.58);padding:8px 13px;border-radius:100px;font-size:10px;cursor:pointer}
+.period-toggle button.selected{background:#f4f4f5;color:#111;font-weight:700}
+.monthly-recap-grid{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:26px}
+.monthly-spotlight{display:flex;flex-direction:column;justify-content:space-between;gap:15px;min-width:0}
+.monthly-total-label{color:var(--muted);font-size:12px}
+.monthly-total{font-size:clamp(34px,5vw,47px);font-weight:750;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.monthly-top-game{display:flex;align-items:center;gap:13px;min-width:0;margin-top:3px}
+.monthly-top-game .game-art{width:72px;height:80px;border-radius:15px}
+.monthly-top-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.monthly-top-copy strong{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.monthly-top-copy>span:last-child{font:11px var(--mono);color:var(--muted)}
+.monthly-winner{color:#f6c96c;font-size:10px;font-weight:750;letter-spacing:.08em}
+.monthly-share-track,.podium-track{height:5px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden}
+.monthly-share-track i,.podium-track i{height:100%;display:block;border-radius:10px;background:var(--accent-strong)}
+.monthly-mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:15px;margin-top:4px}
+.monthly-mini-stats div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.monthly-mini-stats span{font-size:10px;color:var(--muted)}
+.monthly-mini-stats strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.monthly-mini-stats div:last-child strong{font-size:10px}
+.monthly-delta{font:10px var(--mono);color:var(--muted)}
+.monthly-podium{min-width:0;border-left:1px solid var(--line);padding-left:25px;display:flex;flex-direction:column;gap:18px}
+.podium-row{display:flex;align-items:center;gap:10px;min-width:0}
+.podium-rank{width:23px;color:var(--muted);font:700 12px var(--mono)}
+.podium-row .game-art{width:48px;height:48px;border-radius:11px}
+.podium-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.podium-info>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.podium-info strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium-info span{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.longest-session{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:15px;margin-top:auto}
+.longest-session span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;white-space:nowrap}
+.longest-session strong{font-size:11px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){
+ .weekly-index-panel,.monthly-recap-panel{padding:16px}
+ .weekly-index-layout{grid-template-columns:1fr;gap:8px}
+ .weekly-gauge-wrap{width:min(100%,290px)}
+ .weekly-index-copy h2{font-size:18px}
+ .weekly-index-copy p{font-size:11px}
+ .score-chips span{font-size:9px;padding:7px 9px}
+ .monthly-recap-header{align-items:flex-start;flex-direction:column}
+ .period-toggle{width:100%}.period-toggle button{flex:1}
+ .monthly-recap-grid{grid-template-columns:1fr;gap:22px}
+ .monthly-podium{border-left:0;border-top:1px solid var(--line);padding:17px 0 0}
+ .monthly-mini-stats{gap:7px}
+ .monthly-mini-stats span{font-size:9px}
+ .monthly-mini-stats strong{font-size:11px}
+ .monthly-top-copy strong{font-size:14px}
+ .monthly-top-game .game-art{width:60px;height:66px}
+ .longest-session{align-items:flex-start;flex-direction:column;gap:7px}
+ .longest-session strong{text-align:left;white-space:normal}
+}
