@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { ActivityHeatmap } from './components/ActivityHeatmap';
 import { GameArtwork } from './components/GameArtwork';
+import { PerGamePlaytimeChart } from './components/PerGamePlaytimeChart';
 import { MetricCard } from './components/MetricCard';
 import { SessionItem } from './components/SessionItem';
 import { buildDailyTotals, buildMonthlyRecap, buildTopGames, buildWeeklyActivityStats, formatDate, formatMinutes, formatRelativeTime, getDeviceName, selectSessions } from './lib/format';
@@ -245,7 +246,8 @@ function ActivityPage({ data, deviceId, palette }: { data: ActivityData; deviceI
         <MetricCard label="DURÉE MOYENNE" value={formatMinutes(average)} detail="Par session" icon={Clock3} index={3} />
       </div>
 
-      <ActivityHeatmap dailyMinutes={dailyTotals} palette={palette} />\n      <WeeklyActivityPanel sessions={data.sessions} deviceId={deviceId} />\n      <MonthlyRecapPanel sessions={data.sessions} deviceId={deviceId} />
+      <ActivityHeatmap dailyMinutes={dailyTotals} palette={palette} />
+      <PerGamePlaytimeChart sessions={data.sessions} gameStats={data.gameStats} deviceId={deviceId} palette={palette} />\n      <WeeklyActivityPanel sessions={data.sessions} deviceId={deviceId} />\n      <MonthlyRecapPanel sessions={data.sessions} deviceId={deviceId} />
 
       <div className="content-two-col">
         <WeekBars sessions={data.sessions} deviceId={deviceId} />
