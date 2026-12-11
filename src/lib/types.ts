@@ -62,6 +62,8 @@ export interface GameActivity {
   minutes: number;
   sessions: number;
   hero_url?: string;
+  logo_url?: string;
   cover_url?: string;
   icon_url?: string;
+  source?: string;
 }

@@ -151,7 +151,10 @@ function ActivityPage({ data, deviceId, palette }: { data: ActivityData; deviceI
   const totalMinutes = sessions.reduce((sum, session) => sum + Math.floor(Math.max(0, session.duration_seconds) / 60), 0);
   const average = sessions.length ? Math.round(totalMinutes / sessions.length) : 0;
   const recent = sessions.slice().sort((a, b) => new Date(b.started_at).getTime() - new Date(a.started_at).getTime()).slice(0, 7);
-  const topGames = buildTopGames(data.sessions, deviceId, 30).slice(0, 4);
+  const topGames = buildTopGames(data.sessions, deviceId, 30).slice(0, 4).map((game) => {
+    const stat = data.gameStats.find((item) => item.game_id === game.game_id);
+    return { ...game, source: stat?.source ?? '' };
+  });
   const recentDeviceNote = deviceId === 'all' ? `${data.devices.length} ordinateurs synchronisés` : getDeviceName(data.devices, deviceId);
 
   return (
@@ -185,7 +188,7 @@ function ActivityPage({ data, deviceId, palette }: { data: ActivityData; deviceI
 
 function TopGameRow({ game, index, maxMinutes }: { game: GameActivity; index: number; maxMinutes: number }) {
   const max = Math.max(1, maxMinutes);
-  return <div className="top-game-row"><span className="rank">{`${index + 1}`.padStart(2, '0')}</span><GameArtwork name={game.game_name} cover={game.cover_url} icon={game.icon_url} hero={game.hero_url} /><div className="top-game-info"><strong>{game.game_name}</strong><div className="game-progress"><i style={{ width: `${Math.max(14, (game.minutes / Math.max(max, 1)) * 100)}%` }} /></div></div><span className="top-game-time">{formatMinutes(game.minutes)}</span></div>;
+  return <div className="top-game-row"><span className="rank">{`${index + 1}`.padStart(2, '0')}</span><GameArtwork name={game.game_name} gameId={game.game_id} source={game.source} cover={game.cover_url} icon={game.icon_url} hero={game.hero_url} logo={game.logo_url} /><div className="top-game-info"><strong>{game.game_name}</strong><div className="game-progress"><i style={{ width: `${Math.max(14, (game.minutes / Math.max(max, 1)) * 100)}%` }} /></div></div><span className="top-game-time">{formatMinutes(game.minutes)}</span></div>;
 }
 
 function EmptyState({ icon: Icon, text }: { icon: typeof Activity; text: string }) {
@@ -193,7 +196,7 @@ function EmptyState({ icon: Icon, text }: { icon: typeof Activity; text: string 
 }
 
 function StatCard({ stat, deviceName }: { stat: DeviceGameStatRow; deviceName: string }) {
-  return <article className="game-stat-card"><GameArtwork name={stat.game_name} cover={stat.cover_url} icon={stat.icon_url} hero={stat.hero_url} shape="portrait" /><div className="game-stat-main"><div className="game-stat-title"><strong>{stat.game_name || 'Jeu inconnu'}</strong><span>{stat.source || 'Jeu'}</span></div><div className="game-stat-numbers"><strong>{formatMinutes(stat.playtime_minutes)}</strong><span>{formatMinutes(stat.playtime_2weeks_minutes)} ces 14 derniers jours</span></div><div className="game-stat-footer"><span><Monitor size={11} /> {deviceName}</span><span>Vu {formatRelativeTime(stat.captured_at * 1000)}</span></div></div></article>;
+  return <article className="game-stat-card"><GameArtwork name={stat.game_name} gameId={stat.game_id} source={stat.source} cover={stat.cover_url} icon={stat.icon_url} hero={stat.hero_url} logo={stat.logo_url} shape="portrait" /><div className="game-stat-main"><div className="game-stat-title"><strong>{stat.game_name || 'Jeu inconnu'}</strong><span>{stat.source || 'Jeu'}</span></div><div className="game-stat-numbers"><strong>{formatMinutes(stat.playtime_minutes)}</strong><span>{formatMinutes(stat.playtime_2weeks_minutes)} ces 14 derniers jours</span></div><div className="game-stat-footer"><span><Monitor size={11} /> {deviceName}</span><span>Vu {formatRelativeTime(stat.captured_at * 1000)}</span></div></div></article>;
 }
 
 function GamesPage({ data, deviceId }: { data: ActivityData; deviceId: string }) {
@@ -227,7 +230,7 @@ function DevicesPage({ data }: { data: ActivityData }) {
       const stats = data.gameStats.filter((stat) => stat.device_id === device.device_id);
       const lastGame = deviceSessions[0];
       const lastSeen = device.last_seen_at ? formatRelativeTime(device.last_seen_at) : 'Inconnu';
-      return <article className="glass-panel device-card" key={device.device_id}><div className="device-card-top"><div className="device-icon"><Monitor size={21} /></div><span className="device-state"><i /> Synchronisé</span></div><h2>{device.device_name}</h2><p className="device-id">{device.device_id}</p><div className="device-stats"><div><strong>{deviceSessions.length}</strong><span>sessions</span></div><div><strong>{stats.length}</strong><span>jeux suivis</span></div></div><div className="device-last"><span>Dernière synchro</span><strong>{lastSeen}</strong></div>{lastGame && <div className="device-last-game"><GameArtwork name={lastGame.game_name} cover={lastGame.cover_url} icon={lastGame.icon_url} /><div><span>DERNIER JEU</span><strong>{lastGame.game_name}</strong><small>{formatDate(lastGame.started_at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></div></div>}</article>;
+      return <article className="glass-panel device-card" key={device.device_id}><div className="device-card-top"><div className="device-icon"><Monitor size={21} /></div><span className="device-state"><i /> Synchronisé</span></div><h2>{device.device_name}</h2><p className="device-id">{device.device_id}</p><div className="device-stats"><div><strong>{deviceSessions.length}</strong><span>sessions</span></div><div><strong>{stats.length}</strong><span>jeux suivis</span></div></div><div className="device-last"><span>Dernière synchro</span><strong>{lastSeen}</strong></div>{lastGame && <div className="device-last-game"><GameArtwork name={lastGame.game_name} gameId={lastGame.game_id} source={lastGame.source} cover={lastGame.cover_url} icon={lastGame.icon_url} hero={lastGame.hero_url} logo={lastGame.logo_url} /><div><span>DERNIER JEU</span><strong>{lastGame.game_name}</strong><small>{formatDate(lastGame.started_at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></div></div>}</article>;
     })}</div>}
   </div>;
 }

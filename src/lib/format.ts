@@ -76,8 +76,10 @@ export function buildTopGames(sessions: PlaySessionRow[], deviceId: string, days
       minutes: 0,
       sessions: 0,
       hero_url: session.hero_url,
+      logo_url: session.logo_url,
       cover_url: session.cover_url,
       icon_url: session.icon_url,
+      source: 'steam',
     };
     game.minutes += Math.floor(Math.max(0, session.duration_seconds) / 60);
     game.sessions += 1;
@@ -85,6 +87,7 @@ export function buildTopGames(sessions: PlaySessionRow[], deviceId: string, days
     if (!game.hero_url && session.hero_url) game.hero_url = session.hero_url;
     if (!game.cover_url && session.cover_url) game.cover_url = session.cover_url;
     if (!game.icon_url && session.icon_url) game.icon_url = session.icon_url;
+    if (!game.logo_url && session.logo_url) game.logo_url = session.logo_url;
     map.set(session.game_id, game);
   }
   return [...map.values()].sort((a, b) => b.minutes - a.minutes).slice(0, 8);

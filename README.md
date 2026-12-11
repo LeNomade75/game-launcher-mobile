@@ -36,6 +36,10 @@ https://lenomade75.github.io/game-launcher-mobile/
 
 No shared Supabase environment variables are required: each user enters their own project settings in the app.
 
+## Game artwork
+
+The mobile companion reads the same artwork fields populated by desktop Game Launcher (`cover_url`, `icon_url`, `hero_url`, `logo_url`). Covers are preferred for portrait cards. If an image is unavailable or fails to load, the component tries Steam library cover variants for numeric Steam AppIDs, applies a small curated fallback set for known Riot/Battle.net games, then tries the synchronized icon, hero, and logo URLs. If none load, it renders a deterministic SVG cover derived from the game title and launcher, matching the desktop launcher's generated fallback style. The native desktop thumbnail cache uses local files and is not shared with the web/PWA client; mobile images therefore load from the URLs stored in Supabase.
+
 ## Supabase tables used
 
 The app only issues `SELECT` queries against:

@@ -377,3 +377,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visi
 }
 .login-project-link { display: block; width: 100%; margin-top: 16px; padding: 5px; border: 0; background: transparent; color: rgba(255,255,255,.42); font-size: 9px; cursor: pointer; text-align: center; }
 .login-project-link:hover { color: rgba(255,255,255,.82); }
+
+/* Consistent game artwork sizing and desktop-style generated fallback */
+.game-art { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; background: rgba(255,255,255,.055); color: rgba(255,255,255,.52); }
+.game-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-art-fallback-mark { position: absolute; right: 5px; bottom: 5px; color: rgba(255,255,255,.32); }
+.game-art-portrait { aspect-ratio: 2 / 3; }
+.game-art-square { aspect-ratio: 1; }
+.game-art-wide { aspect-ratio: 16 / 9; }

@@ -12,7 +12,7 @@ export function SessionItem({ session, devices }: Props) {
   const minutes = Math.floor(Math.max(0, session.duration_seconds) / 60);
   return (
     <article className="session-item">
-      <GameArtwork name={session.game_name} cover={session.cover_url} icon={session.icon_url} hero={session.hero_url} />
+      <GameArtwork name={session.game_name} gameId={session.game_id} cover={session.cover_url} icon={session.icon_url} hero={session.hero_url} logo={session.logo_url} />
       <div className="session-info">
         <strong className="session-game">{session.game_name || 'Jeu inconnu'}</strong>
         <div className="session-meta"><span>{formatDateTime(session.started_at)}</span><span className="meta-dot">·</span><span><Monitor size={11} /> {getDeviceName(devices, session.device_id)}</span></div>
